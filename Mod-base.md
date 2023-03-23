@@ -6,8 +6,8 @@ just create cpp file or use generated.
 #include <random>
 #include <cocos2d.h>
 #include <gd.h>
-#include "../curly-eureka/mod_utils.hpp"
-#include "../curly-eureka/mapped-hooks.hpp"
+#include "mod_utils.hpp"
+#include "mapped-hooks.hpp"
 #include <MinHook.h>
 ```
 > mod_utils have some utils like placeholder or copy to clipboard
