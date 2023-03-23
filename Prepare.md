@@ -6,27 +6,25 @@
 4. create CMake project
 5. to CMakeLists.txt
 ```
-file(GLOB_RECURSE SOURCE_FILES *.cpp ../curly-eureka/*.cpp)
+cmake_minimum_required(VERSION 3.10.0)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+cmake_policy(SET CMP0057 NEW)
+
+project ("someMod") # change it
+
+file(GLOB_RECURSE SOURCE_FILES src/*.cpp ../curly-eureka/*.cpp)
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES})
-
-if (${CMAKE_CXX_COMPILER_ID} STREQUAL Clang)
-  # ensure 32 bit on clang
-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -target i386-pc-windows-msvc")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -target i386-pc-windows-msvc")
-  add_definitions("--target=i386-pc-windows-msvc")
-endif()
-
 target_include_directories(${PROJECT_NAME} PRIVATE
   ../curly-eureka/minhook/include
   ../curly-eureka/gd.h/include
-  ../curly-eureka/gd.h/
-  ../curly-eureka/fmod
+  ../curly-eureka/gd.h
+  ../curly-eureka
 )
-
-add_subdirectory(../curly-eureka/minhook)
-add_subdirectory(../curly-eureka/cocos-headers build)
- 
+add_subdirectory(../curly-eureka/cocos-headers cocos-headers-build)
+add_subdirectory(../curly-eureka/minhook minhook-build)
 target_link_libraries(${PROJECT_NAME} minhook cocos2d)
-target_link_libraries(${PROJECT_NAME} ../curly-eureka/fmod/fmod.lib)
-target_link_libraries(${PROJECT_NAME} opengl32 ${CMAKE_SOURCE_DIR}/libraries/glew32.lib)
 ```
+![image](https://user-images.githubusercontent.com/90561697/227295132-6333f31a-30fd-44fc-b42a-93d9726ea88b.png)
+
