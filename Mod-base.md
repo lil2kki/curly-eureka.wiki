@@ -18,19 +18,6 @@ just create cpp file or use generated.
 > using namespace gd;
 > using namespace cocos2d::extension;
 > ```
-2. write_bytes func
-```cpp
-bool write_bytes(const std::uintptr_t address, std::vector<uint8_t> const& bytes){
-    return WriteProcessMemory(GetCurrentProcess(), reinterpret_cast<LPVOID>(address), bytes.data(), bytes.size(), nullptr);
-}
-```
-> of use example: 
-> ```cpp
-> //Trail Bug Fix (Fixes trail cutting on high refresh rates)
-> write_bytes((DWORD)GetModuleHandleA("libcocos2d.dll") + 0xAE9BD, { 0xBB , 0xFF , 0x00 , 0x00 , 0x00 , 0x90 });
-> //Verify Hack
-> write_bytes(gd::base + 0x71D48, { 0xEB });
-> ```
 3. theard on dll load
 ```cpp
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved) {
