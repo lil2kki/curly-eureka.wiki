@@ -80,10 +80,6 @@ using namespace cocos2d;
 using namespace gd;
 using namespace cocos2d::extension;
 
-bool write_bytes(const std::uintptr_t address, std::vector<uint8_t> const& bytes) {
-    return WriteProcessMemory(GetCurrentProcess(), reinterpret_cast<LPVOID>(address), bytes.data(), bytes.size(), nullptr);
-}
-
 bool __fastcall MenuLayer_init(MenuLayer* self) {
     if (!MHook::getOriginal(MenuLayer_init)(self)) return false;
     //some shit or genius things here
