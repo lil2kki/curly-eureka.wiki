@@ -1,4 +1,4 @@
-before starting , you need to congigurate
+before you start, you need to configure
 ```bash
 cmake -B out -A win32
 ```
