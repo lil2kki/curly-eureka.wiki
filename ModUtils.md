@@ -4,7 +4,7 @@
 <br>
 
 # for getting it u need
-- add ce source files for target library and curly-eureka itself
+- add ce source files for target library and curly-eureka itself in CMakeLists.txt
 ```cmake
 #curly-eureka
 include("C:\\Users\\Lenovo\\source\\curly-eureka\\CURLY-EUREKA-INCL.cmake") #it also includes ce folder
