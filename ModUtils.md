@@ -7,7 +7,7 @@
 - add ce source files for target library and curly-eureka itself in CMakeLists.txt
 ```cmake
 #curly-eureka
-include("C:\\Users\\Lenovo\\source\\curly-eureka\\CURLY-EUREKA-INCL.cmake") #it also includes ce folder
+include("C:\\Users\\Lenovo\\source\\curly-eureka\\CURLY-EUREKA-INCL.cmake") # "\" must be escaped by \\
 add_library(${PROJECT_NAME} SHARED ${YOUR_MOD_SOURCES} ${curly_eureka_src})
 ```
 - include header file
