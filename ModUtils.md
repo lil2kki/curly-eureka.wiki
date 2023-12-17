@@ -59,8 +59,7 @@ Looks like emo textures (pink and black cell)<br>
 <h3 align="end"><code>cocos2d::CCPoint ModUtils::getCenterPoint()</code></h3>
 
 <p>
-just cocos2d::CCPoint(cocos2d::CCMenu::create()->getPosition())<br>
-because CCMenu creates instantly with screen center pos
+position as offset from 0 to center point of screen size
 </p>
 
 <h3 align="end"><code>cocos2d::CCAction* ModUtils::CreateRGB(float speed, bool is_reverse)</code></h3>
